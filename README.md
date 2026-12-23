@@ -1,13 +1,17 @@
 # 코드베이스 분석 에이전트 (Code Agent)
 
 프로젝트 폴더의 파일을 **직접 읽어 근거로 답하는** AI 에이전트입니다.
-질문을 던지면 에이전트가 스스로 필요한 파일을 찾고(`list_files`), 읽고(`read_file`), 검색해서(`search_code`) 종합해 답합니다. 답을 지어내지 않고, 실제 코드를 확인한 뒤 대답합니다.
+질문을 던지면 에이전트가 스스로 필요한 파일을 찾고(`list_files`), 읽고(`read_file`), 검색해서(`search_code`) 종합해 답합니다. 실제 코드를 확인한 뒤 근거 기반 답변을 생성하도록 설계했습니다. 생성 결과는 개발자 검토가 필요합니다.
 
 여기에 더해, 별도의 **code-structure-mcp** 서버를 붙여 코드 구조(tree-sitter)를 분석하는 심화 도구(`find_callers`, `impact_of_change`)를 사용할 수 있습니다. (로컬 실행 시 동작 — 아래 "코드 구조 분석 기능" 참고)
 
 일반적인 "챗봇"과 달리, LLM이 **어떤 도구를 언제 쓸지 스스로 판단**해 여러 단계를 거쳐 답을 만드는 **에이전트(agent)** 구조가 핵심입니다.
 
 ---
+
+**웹 데모:** https://code-agent-frontend.onrender.com
+
+공개 데모와 로컬 개발 환경의 기능은 다릅니다. 별도 MCP 서버를 연동하는 구조 분석은 로컬 전용이며, 데모의 현재 응답은 별도 확인이 필요합니다.
 
 ## 주요 특징
 
@@ -91,12 +95,12 @@ code-agent/
 - Python 3.10 이상, [uv](https://docs.astral.sh/uv/) 설치
 - Node.js (npm 포함) 설치
 - Gemini API 키 ([Google AI Studio](https://aistudio.google.com)에서 무료 발급)
-- (선택) 코드 구조 분석 기능을 쓰려면 [code-structure-mcp](https://github.com/soskjh5382/code-structure-mcp) 레포를 로컬에 받아둡니다.
+- (선택) 코드 구조 분석 기능을 쓰려면 [code-structure-mcp](https://github.com/soskjh8914/code-structure-mcp) 레포를 로컬에 받아둡니다.
 
 ### 1. 저장소 받기
 
 ```bash
-git clone <저장소 주소>
+git clone https://github.com/soskjh8914/code-agent.git
 cd code-agent
 ```
 
